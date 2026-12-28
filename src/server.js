@@ -6,14 +6,14 @@ import { call, sellerPhone, normalizeBuyerPhone } from "./digidokaan.js";
 
 // ---- Defaults for your store (set these in .env / hosting dashboard) ----
 const D = {
-  gateway_id: process.env.DD_GATEWAY_ID || "3", // 3 Leopards, 5 Trax, 9 Swift, 13 BlueEx, 15 M&P
+  gateway_id: process.env.DD_GATEWAY_ID || "3", // see get_gateways for your account
   pickup_id: process.env.DD_PICKUP_ID || "", // shipper_id from get_pickup_addresses
-  store_url: process.env.DD_STORE_URL || "lookerpk",
-  business_name: process.env.DD_BUSINESS_NAME || "Looker",
-  origin: process.env.DD_ORIGIN || "Bahawalpur",
-  shipper_name: process.env.DD_SHIPPER_NAME || "Looker",
+  store_url: process.env.DD_STORE_URL || "",
+  business_name: process.env.DD_BUSINESS_NAME || "",
+  origin: process.env.DD_ORIGIN || "",
+  shipper_name: process.env.DD_SHIPPER_NAME || "",
   shipper_phone: process.env.DD_SHIPPER_PHONE || "",
-  shipper_address: process.env.DD_SHIPPER_ADDRESS || "Court Nora Road, Nederi Market, Bahawalpur",
+  shipper_address: process.env.DD_SHIPPER_ADDRESS || "",
   source: process.env.DD_SOURCE || "core_api",
 };
 const SECRET = process.env.MCP_SECRET; // protects the endpoint: /mcp/<MCP_SECRET>
