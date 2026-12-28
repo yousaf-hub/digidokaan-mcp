@@ -19,7 +19,7 @@ const D = {
 const SECRET = process.env.MCP_SECRET; // protects the endpoint: /mcp/<MCP_SECRET>
 
 const text = (obj) => ({ content: [{ type: "text", text: JSON.stringify(obj, null, 2) }] });
-const gw = z.string().optional().describe(`Courier gateway id (default ${D.gateway_id}). 3 Leopards, 5 Trax, 9 Swift, 13 BlueEx, 15 M&P.`);
+const gw = z.string().optional().describe(`Courier gateway id (default ${D.gateway_id}). 3 Leopard, 5 Trax, 13 BlueEx, 15 M&P, 17 TCS, 19 Daak, 23 Daewoo, 25 DoDeliver, 27 AHL, 29 Tranzo, 31 Dastaq, 33 Dex.`);
 
 function buildServer() {
   const server = new McpServer({ name: "digidokaan", version: "1.0.0" });
@@ -108,6 +108,7 @@ function buildServer() {
         other_product: true,
         pickup_id: pickup,
         source: D.source,
+        new_destination_city_check: "new_destination_city_check",
       };
       return text(await call("order-book", { body }));
     }
